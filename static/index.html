@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Audit Tool</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Website Audit Tool</h1>
+      <p class="subtitle">Single-page SEO, content, CTA &amp; UX analysis powered by structured metrics + AI</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-panel">
+      <form id="audit-form">
+        <label for="url-input">Page URL</label>
+        <div class="input-row">
+          <input
+            id="url-input"
+            type="url"
+            placeholder="https://example.com"
+            required
+            autocomplete="url"
+          />
+          <button type="submit" id="submit-btn">Analyze Page</button>
+        </div>
+      </form>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+    <div id="results" class="results hidden">
+      <section class="panel metrics-panel">
+        <div class="panel-header">
+          <h2>Factual Metrics</h2>
+          <span class="badge badge-factual">Deterministic — scraped data</span>
+        </div>
+        <p class="audited-url" id="audited-url"></p>
+        <div class="metrics-grid" id="metrics-grid"></div>
+      </section>
+
+      <section class="panel ai-panel">
+        <div class="panel-header">
+          <h2>AI Insights</h2>
+          <span class="badge badge-ai">AI-generated — grounded in metrics</span>
+        </div>
+        <div id="insights"></div>
+      </section>
+
+      <section class="panel rec-panel">
+        <div class="panel-header">
+          <h2>Recommendations</h2>
+          <span class="badge badge-ai">Prioritized actions</span>
+        </div>
+        <ol id="recommendations"></ol>
+      </section>
+
+      <p class="log-note" id="log-note"></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>EIGHT25MEDIA assignment demo — metrics extracted via HTML parsing; insights via OpenAI structured output.</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
